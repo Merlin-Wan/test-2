@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ed">
+  <meta name="description" content="柚子快递，一款 45 秒的果园街机小游戏。接住柚子，躲开石头！">
+  <title>柚子快递 · Yuzu Express</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="title-block">
+        <div class="wordmark" lang="en">
+          <canvas class="logo-fruit" data-sprite="yuzu" width="24" height="24" aria-hidden="true"></canvas>
+          YUZU EXPRESS
+        </div>
+        <h1>柚子快递<span aria-hidden="true">.</span></h1>
+        <p>接住柚子，躲开石头。45 秒能送出多少分？</p>
+      </div>
+      <button class="sound-button" id="sound-button" type="button" aria-label="关闭音效" aria-pressed="true">
+        <span class="sound-icon" aria-hidden="true">♫</span>
+        <span id="sound-label">音效开启</span>
+      </button>
+    </header>
+
+    <div class="layout">
+      <section class="machine" aria-label="柚子快递游戏">
+        <div class="hud">
+          <div class="stat">
+            <span class="stat-label">得分</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">剩余时间</span>
+            <strong id="timer">00:45</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">生命</span>
+            <strong id="lives" class="hearts" aria-label="3 条生命">♥♥♥</strong>
+          </div>
+          <button class="pause-button" id="pause-button" type="button" aria-label="暂停游戏" disabled>
+            <span class="pause-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="time-track" aria-hidden="true"><div id="time-fill"></div></div>
+
+        <div class="playfield">
+          <canvas id="game-canvas" tabindex="-1" aria-label="游戏区，使用方向键或 A 和 D 移动篮子，也可以在画面上拖动。"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="message-card">
+              <canvas data-sprite="gold" width="46" height="46" aria-hidden="true"></canvas>
+              <h2 id="message-title">今天的柚子熟了！</h2>
+              <p id="message-detail">挪动篮子，把落下来的柚子接住。</p>
+              <button class="primary-button" id="primary-button" type="button">
+                <span class="play-icon" aria-hidden="true"></span><span id="primary-label">开始游戏</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="machine-footer">
+          <span class="round-status"><span id="status-light" class="status-light" aria-hidden="true"></span><span id="round-status" role="status">等待开局</span></span>
+          <span class="record"><span aria-hidden="true">★</span> 最高分 <strong id="best-score">0</strong></span>
+        </div>
+      </section>
+
+      <aside class="guide" aria-label="游戏指南">
+        <section class="guide-card">
+          <h2>果园掉落物</h2>
+          <ul class="legend">
+            <li>
+              <span class="sprite-chip yuzu-chip"><canvas data-sprite="yuzu" width="32" height="32" aria-hidden="true"></canvas></span>
+              <span class="item-name">柚子</span>
+              <span class="item-value">+1 分</span>
+            </li>
+            <li>
+              <span class="sprite-chip gold-chip"><canvas data-sprite="gold" width="32" height="32" aria-hidden="true"></canvas></span>
+              <span class="item-name">金柚</span>
+              <span class="item-value">+3 分</span>
+            </li>
+            <li>
+              <span class="sprite-chip stone-chip"><canvas data-sprite="stone" width="32" height="32" aria-hidden="true"></canvas></span>
+              <span class="item-name">石头</span>
+              <span class="item-value stone-value">−1 生命</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="guide-card controls">
+          <h2>操作方式</h2>
+          <dl>
+            <div><dt>移动篮子</dt><dd><kbd>←</kbd> <kbd>→</kbd><span class="key-or">或</span><kbd>A</kbd> <kbd>D</kbd></dd></div>
+            <div><dt>暂停游戏</dt><dd><kbd>Esc</kbd></dd></div>
+            <div><dt>触屏操作</dt><dd>在果园里左右拖动</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
